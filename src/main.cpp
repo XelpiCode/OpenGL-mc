@@ -247,27 +247,6 @@ int main() {
 
     enableReportGlErrors();
 
-    #pragma region GLM matrices
-
-    glm::vec3 cameraPosition(0.0f, 0.0f, 3.0f);
-    glm::vec3 cameraFront(0.0f, 0.0f, -1.0f);
-    glm::vec3 cameraUp(0.0f, 1.0f, 0.0f);
-
-    glm::mat4 projection = glm::perspective(
-        glm::radians(45.0f),
-        (float)windowWidth / (float)windowHeight,
-        0.1f,
-        100.0f
-    );
-
-    glm::mat4 view = glm::lookAt(
-        cameraPosition,
-        cameraPosition + cameraFront,
-        cameraUp
-    );
-
-    #pragma endregion
-
     #pragma region imgui
 
     ImGui::CreateContext();
@@ -286,7 +265,7 @@ int main() {
 
     #pragma region buffer
 
-    //create buffer / VBO
+    //create buffer / VBO / set up strides
     GLuint buffer = 0;
     glGenBuffers(1, &buffer);
 
@@ -384,7 +363,6 @@ int main() {
             std::cout << "RMB clicked" << std::endl;
         }
 
-
         int w = 0 , h = 0;
         glfwGetWindowSize(window, &w, &h);
         glViewport(0, 0, w, h);
@@ -419,7 +397,29 @@ int main() {
         glBindTexture(GL_TEXTURE_2D, textureID);
 
         glBindVertexArray(vao);
-        glDrawElements(GL_TRIANGLES, 6, GL_UNSIGNED_SHORT, nullptr);
+        glDrawElements(GL_TRIANGLES, 36, GL_UNSIGNED_SHORT, nullptr);
+
+        #pragma region GLM matrices
+
+        auto model = glm::mat4(1.0f);
+        auto view = glm::mat4(1.0f);
+        auto proj = glm::mat4(1.0f);
+
+        //This specifies how much we move the camera (but actually moving the world)
+        view = glm::translate(view, glm::vec3(1.0f, -0.5f, -2.0f));
+        // The fov
+        proj = glm::perspective(glm::radians(45.0f), (float) windowWidth / (float) windowHeight, 0.01f, 100.0f);
+
+        GLint u_model = shader.getUniformLocation("u_model");
+        glUniformMatrix4fv(u_model, 1, GL_FALSE, glm::value_ptr(model)); //sends the variable to the shader
+
+        GLint u_view = shader.getUniformLocation("u_view");
+        glUniformMatrix4fv(u_view, 1, GL_FALSE, glm::value_ptr(view));
+
+        GLint u_proj = shader.getUniformLocation("u_proj");
+        glUniformMatrix4fv(u_proj, 1, GL_FALSE, glm::value_ptr(proj));
+
+        #pragma endregion
 
         #pragma region imgui
 
