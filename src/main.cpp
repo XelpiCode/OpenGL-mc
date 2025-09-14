@@ -16,16 +16,42 @@
 #pragma region CubeVertexData
 
 float CubeVertexData[] = {
-    // positions         // colors          // UV
-    -0.5f, -0.5f, -0.5f,  1.0f, 0.0f, 0.0f,  0.0f, 0.0f, // 0 left-bottom-back
-     0.5f, -0.5f, -0.5f,  0.0f, 1.0f, 0.0f,  1.0f, 0.0f, // 1 right-bottom-back
-     0.5f,  0.5f, -0.5f,  0.0f, 0.0f, 1.0f,  1.0f, 1.0f, // 2 right-top-back
-    -0.5f,  0.5f, -0.5f,  1.0f, 1.0f, 0.0f,  0.0f, 1.0f, // 3 left-top-back
+    // Positions          // Normals           // UVs
+    // Back face
+    -0.5f, -0.5f, -0.5f,  0.0f,  0.0f, -1.0f,  0.0f, 0.0f,
+     0.5f, -0.5f, -0.5f,  0.0f,  0.0f, -1.0f,  1.0f, 0.0f,
+     0.5f,  0.5f, -0.5f,  0.0f,  0.0f, -1.0f,  1.0f, 1.0f,
+    -0.5f,  0.5f, -0.5f,  0.0f,  0.0f, -1.0f,  0.0f, 1.0f,
 
-    -0.5f, -0.5f,  0.5f,  1.0f, 0.0f, 1.0f,  0.0f, 0.0f, // 4 left-bottom-front
-     0.5f, -0.5f,  0.5f,  0.0f, 1.0f, 1.0f,  1.0f, 0.0f, // 5 right-bottom-front
-     0.5f,  0.5f,  0.5f,  1.0f, 0.0f, 1.0f,  1.0f, 1.0f, // 6 right-top-front
-    -0.5f,  0.5f,  0.5f,  0.5f, 0.5f, 0.5f,  0.0f, 1.0f  // 7 left-top-front
+    // Front face
+    -0.5f, -0.5f,  0.5f,  0.0f,  0.0f,  1.0f,  0.0f, 0.0f,
+     0.5f, -0.5f,  0.5f,  0.0f,  0.0f,  1.0f,  1.0f, 0.0f,
+     0.5f,  0.5f,  0.5f,  0.0f,  0.0f,  1.0f,  1.0f, 1.0f,
+    -0.5f,  0.5f,  0.5f,  0.0f,  0.0f,  1.0f,  0.0f, 1.0f,
+
+    // Left face
+    -0.5f, -0.5f, -0.5f, -1.0f,  0.0f,  0.0f,  0.0f, 0.0f,
+    -0.5f, -0.5f,  0.5f, -1.0f,  0.0f,  0.0f,  1.0f, 0.0f,
+    -0.5f,  0.5f,  0.5f, -1.0f,  0.0f,  0.0f,  1.0f, 1.0f,
+    -0.5f,  0.5f, -0.5f, -1.0f,  0.0f,  0.0f,  0.0f, 1.0f,
+
+    // Right face
+     0.5f, -0.5f, -0.5f,  1.0f,  0.0f,  0.0f,  0.0f, 0.0f,
+     0.5f,  0.5f, -0.5f,  1.0f,  0.0f,  0.0f,  1.0f, 0.0f,
+     0.5f,  0.5f,  0.5f,  1.0f,  0.0f,  0.0f,  1.0f, 1.0f,
+     0.5f, -0.5f,  0.5f,  1.0f,  0.0f,  0.0f,  0.0f, 1.0f,
+
+    // Bottom face
+    -0.5f, -0.5f, -0.5f,  0.0f, -1.0f,  0.0f,  0.0f, 0.0f,
+     0.5f, -0.5f, -0.5f,  0.0f, -1.0f,  0.0f,  1.0f, 0.0f,
+     0.5f, -0.5f,  0.5f,  0.0f, -1.0f,  0.0f,  1.0f, 1.0f,
+    -0.5f, -0.5f,  0.5f,  0.0f, -1.0f,  0.0f,  0.0f, 1.0f,
+
+    // Top face
+    -0.5f,  0.5f, -0.5f,  0.0f,  1.0f,  0.0f,  0.0f, 0.0f,
+     0.5f,  0.5f, -0.5f,  0.0f,  1.0f,  0.0f,  1.0f, 0.0f,
+     0.5f,  0.5f,  0.5f,  0.0f,  1.0f,  0.0f,  1.0f, 1.0f,
+    -0.5f,  0.5f,  0.5f,  0.0f,  1.0f,  0.0f,  0.0f, 1.0f
 };
 
 unsigned short indices[] = {
@@ -36,18 +62,19 @@ unsigned short indices[] = {
     4, 5, 6,
     6, 7, 4,
     // Left face
-    0, 3, 7,
-    7, 4, 0,
+    8, 9, 10,
+    10, 11, 8,
     // Right face
-    1, 5, 6,
-    6, 2, 1,
+    12, 13, 14,
+    14, 15, 12,
     // Bottom face
-    0, 1, 5,
-    5, 4, 0,
+    16, 17, 18,
+    18, 19, 16,
     // Top face
-    3, 2, 6,
-    6, 7, 3
+    20, 21, 22,
+    22, 23, 20
 };
+
 
 #pragma endregion
 
@@ -273,29 +300,29 @@ int main() {
     glBindBuffer(GL_ARRAY_BUFFER, buffer);
     glBufferData(GL_ARRAY_BUFFER, sizeof(CubeVertexData), CubeVertexData, GL_STATIC_DRAW);
 
-    //the attribute representing position
+    // Position attribute (starts at the beginning of each vertex)
     glEnableVertexAttribArray(0);
-    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 8, nullptr);
+    glVertexAttribPointer(0, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 8, (void*)0);
 
-    //the attribute representing color
+    // Normal attribute (starts after 3 floats, the position)
     glEnableVertexAttribArray(1);
-    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 8, (void *)(sizeof(float) * 3));
+    glVertexAttribPointer(1, 3, GL_FLOAT, GL_FALSE, sizeof(float) * 8, (void*)(sizeof(float) * 3));
 
-    //the attribute representing uv
+    // UV attribute (starts after 6 floats, the position and normal)
     glEnableVertexAttribArray(2);
-    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 8, (void *)(sizeof(float) * 6));
+    glVertexAttribPointer(2, 2, GL_FLOAT, GL_FALSE, sizeof(float) * 8, (void*)(sizeof(float) * 6));
 
     #pragma endregion
 
     #pragma region index buffer
 
-        //create the buffer / EBO
-        GLuint indexBuffer = 0;
-        glGenBuffers(1, &indexBuffer);
+    //create the buffer / EBO
+    GLuint indexBuffer = 0;
+    glGenBuffers(1, &indexBuffer);
 
-        //send the data to the buffer
-        glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);
-        glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
+    //send the data to the buffer
+    glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, indexBuffer);
+    glBufferData(GL_ELEMENT_ARRAY_BUFFER, sizeof(indices), indices, GL_STATIC_DRAW);
 
     #pragma endregion
 
@@ -347,10 +374,9 @@ int main() {
         //inputs
         glfwPollEvents();
 
+
         //keyboard inputs
-        if (glfwGetKey(window, GLFW_KEY_W) == GLFW_PRESS) std::cout << "W pressed" << std::endl;
         if (glfwGetKey(window, GLFW_KEY_A) == GLFW_PRESS) std::cout << "A pressed" << std::endl;
-        if (glfwGetKey(window, GLFW_KEY_S) == GLFW_PRESS) std::cout << "S pressed" << std::endl;
         if (glfwGetKey(window, GLFW_KEY_D) == GLFW_PRESS) std::cout << "D pressed" << std::endl;
         if (glfwGetKey(window, GLFW_KEY_LEFT_SHIFT) == GLFW_PRESS) std::cout << "left shift pressed" << std::endl;
 
@@ -378,11 +404,17 @@ int main() {
 
         #pragma endregion
 
-        // ImGui::Begin("Window");
-        // ImGui::Text("Color test");
-        // static float color[3] = {0.5,0.5,0.5};
-        // ImGui::ColorPicker3("Color: ", color);
-        // ImGui::End();
+        float viewX, viewY, viewZ, rotationX, rotationY, rotationZ = 1.0f;
+        ImGui::Begin("Window");
+        ImGui::Text("View matrix transformation");
+        ImGui::SliderFloat("View Matrix X", &viewX, -5.0f, 5.0f);
+        ImGui::SliderFloat("View Matrix Y", &viewY, -5.0f, 5.0f);
+        ImGui::SliderFloat("View Matrix Z", &viewZ, -5.0f, 5.0f);
+        ImGui::SliderFloat("Model Matrix rotation X", &rotationX, -180.0f, 180.0f);
+        ImGui::SliderFloat("Model Matrix rotation Y", &rotationY, -180.0f, 180.0f);
+        ImGui::SliderFloat("Model Matrix rotation Z", &rotationZ, -180.0f, 180.0f);
+
+        ImGui::End();
 
         // ImGui::ShowDemoWindow();
 
@@ -405,10 +437,15 @@ int main() {
         auto view = glm::mat4(1.0f);
         auto proj = glm::mat4(1.0f);
 
+        model = glm::rotate(model, glm::radians(rotationX), glm::vec3(1.0f, 0.0f, 0.0f));
+        model = glm::rotate(model, glm::radians(rotationY), glm::vec3(0.0f, 1.0f, 0.0f));
+        model = glm::rotate(model, glm::radians(rotationZ), glm::vec3(0.0f, 0.0f, 1.0f));
+
+
         //This specifies how much we move the camera (but actually moving the world)
-        view = glm::translate(view, glm::vec3(1.0f, -0.5f, -2.0f));
-        // The fov
-        proj = glm::perspective(glm::radians(45.0f), (float) windowWidth / (float) windowHeight, 0.01f, 100.0f);
+        view = glm::translate(view, glm::vec3(viewX, viewY, viewZ));
+                                                  // The fov
+        proj = glm::perspective(glm::radians(50.0f), (float) windowWidth/ (float)windowHeight, 0.1f, 100.0f);
 
         GLint u_model = shader.getUniformLocation("u_model");
         glUniformMatrix4fv(u_model, 1, GL_FALSE, glm::value_ptr(model)); //sends the variable to the shader
