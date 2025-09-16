@@ -369,6 +369,9 @@ int main() {
 
     #pragma endregion
 
+    // Makes it so that opengl knows which triangle to draw on top of each other
+    glEnable(GL_DEPTH_TEST);
+
     while (!glfwWindowShouldClose(window)) {
 
         //inputs
@@ -394,7 +397,7 @@ int main() {
         glViewport(0, 0, w, h);
 
         glClearColor(0.2, 0.2, 0.2, 1);
-        glClear(GL_COLOR_BUFFER_BIT);
+        glClear(GL_COLOR_BUFFER_BIT | GL_DEPTH_BUFFER_BIT);
 
         #pragma region imgui
 
@@ -445,7 +448,7 @@ int main() {
         //This specifies how much we move the camera (but actually moving the world)
         view = glm::translate(view, glm::vec3(viewX, viewY, viewZ));
                                                   // The fov
-        proj = glm::perspective(glm::radians(50.0f), (float) windowWidth/ (float)windowHeight, 0.1f, 100.0f);
+        proj = glm::perspective(glm::radians(50.0f), (float) w/ (float)h, 0.1f, 100.0f);
 
         GLint u_model = shader.getUniformLocation("u_model");
         glUniformMatrix4fv(u_model, 1, GL_FALSE, glm::value_ptr(model)); //sends the variable to the shader
