@@ -407,7 +407,7 @@ int main() {
 
         #pragma endregion
 
-        float viewX, viewY, viewZ, rotationX, rotationY, rotationZ = 1.0f;
+        float viewX, viewY, viewZ, rotationX, rotationY, rotationZ;
         ImGui::Begin("Window");
         ImGui::Text("View matrix transformation");
         ImGui::SliderFloat("View Matrix X", &viewX, -5.0f, 5.0f);
